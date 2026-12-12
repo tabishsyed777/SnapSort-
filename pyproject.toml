@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snapsort"
+version = "1.0.0"
+description = "Local-first macOS app that reads the text inside screenshots, renames them and makes them searchable."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Tabish Syed" }]
+dependencies = [
+  "Pillow>=10.0",
+  "watchdog>=4.0",
+]
+
+[project.optional-dependencies]
+# Local OCR fallback for machines without Apple Vision (Intel Macs, CI, Linux dev).
+rapidocr = [
+  "rapidocr-onnxruntime>=1.3",
+  "opencv-python-headless>=4.8",
+]
+menubar = ["rumps>=0.4"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+snapsort = "snapsort.cli:main"
+
+[tool.setuptools]
+packages = ["snapsort"]
+
+[tool.setuptools.package-data]
+snapsort = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,9 @@
+# Runtime dependencies. Install with:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+#
+# Apple Vision is used first on macOS (compiled Swift helper, no Python deps).
+# RapidOCR is the on-device fallback and also what CI/Linux uses.
+Pillow>=10.0
+watchdog>=4.0
+rapidocr-onnxruntime>=1.3
+opencv-python-headless>=4.8
