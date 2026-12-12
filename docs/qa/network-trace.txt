@@ -1,19 +1,19 @@
 audit hook events:
-HTTP (<http.client.HTTPConnection object at 0x7f84b6325410>, '127.0.0.1', 42901)
-DNS ('127.0.0.1', 42901, 0, 1, 0)
-CONNECT ('127.0.0.1', 42901) [loopback, allowed]
-HTTP (<http.client.HTTPConnection object at 0x7f84a8925590>, '127.0.0.1', 42901)
-DNS ('127.0.0.1', 42901, 0, 1, 0)
-CONNECT ('127.0.0.1', 42901) [loopback, allowed]
-HTTP (<http.client.HTTPConnection object at 0x7f84c25e49d0>, '127.0.0.1', 42901)
-DNS ('127.0.0.1', 42901, 0, 1, 0)
-CONNECT ('127.0.0.1', 42901) [loopback, allowed]
-HTTP (<http.client.HTTPConnection object at 0x7f84b2ea2590>, '127.0.0.1', 42901)
-DNS ('127.0.0.1', 42901, 0, 1, 0)
-CONNECT ('127.0.0.1', 42901) [loopback, allowed]
-HTTP (<http.client.HTTPConnection object at 0x7f84b6345450>, '127.0.0.1', 42901)
-DNS ('127.0.0.1', 42901, 0, 1, 0)
-CONNECT ('127.0.0.1', 42901) [loopback, allowed]
+HTTP (<http.client.HTTPConnection object at 0x7fe2cf517a50>, '127.0.0.1', 57881)
+DNS ('127.0.0.1', 57881, 0, 1, 0)
+CONNECT ('127.0.0.1', 57881) [loopback, allowed]
+HTTP (<http.client.HTTPConnection object at 0x7fe2e2145910>, '127.0.0.1', 57881)
+DNS ('127.0.0.1', 57881, 0, 1, 0)
+CONNECT ('127.0.0.1', 57881) [loopback, allowed]
+HTTP (<http.client.HTTPConnection object at 0x7fe2d2765bd0>, '127.0.0.1', 57881)
+DNS ('127.0.0.1', 57881, 0, 1, 0)
+CONNECT ('127.0.0.1', 57881) [loopback, allowed]
+HTTP (<http.client.HTTPConnection object at 0x7fe2e2129e10>, '127.0.0.1', 57881)
+DNS ('127.0.0.1', 57881, 0, 1, 0)
+CONNECT ('127.0.0.1', 57881) [loopback, allowed]
+HTTP (<http.client.HTTPConnection object at 0x7fe2cfb04050>, '127.0.0.1', 57881)
+DNS ('127.0.0.1', 57881, 0, 1, 0)
+CONNECT ('127.0.0.1', 57881) [loopback, allowed]
 
 static audit:
 {
@@ -21,4 +21,4 @@ static audit:
   "dangerous_calls": []
 }
 
-LAN probe: refused on 169.254.0.21 (ConnectionRefusedError)
+LAN probe: reachable via 169.254.0.21 (connected)

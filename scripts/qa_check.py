@@ -1162,7 +1162,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             ten.details = [
                 "All preceding checks passed on the first run of this script.",
-                "The pytest suite (262 tests) additionally covers naming, undo edge cases,",
+                "The pytest suite (280 tests) additionally covers naming, undo edge cases,",
                 "hostile search input, symlink/FIFO refusal, exclusive-rename races and",
                 "the static no-delete/no-network audit.",
             ]

@@ -1,11 +1,11 @@
 # SnapSort quality check report
 
-- Generated: 2026-12-12T20:05:01
+- Generated: 2026-12-12T20:12:12
 - Platform: `Linux-6.1.158+-x86_64-with-glibc2.36` (Python 3.11.2)
 - OCR engine used: `rapidocr`
 - Result: **10/10 checks passed**
-- Total time: 293.1s
-- Run folder (proof artefacts): `qa-artifacts/run-20261212-200008`
+- Total time: 301.7s
+- Run folder (proof artefacts): `qa-artifacts/run-20261212-200710`
 
 ## 1. PASS — 5 test screenshots (one with no readable text) rename sensibly
 
@@ -352,7 +352,7 @@
 ## 6. PASS — Live drop is processed promptly and never read while half-written
 
 - dropped file indexed in 2.97s -> Payment-failed_2026-12-13_0016.png
-- half-written: saw 31150/31171 bytes across 24777 samples (first=31150, last=31171), renamed early = False
+- half-written: saw 31150/31171 bytes across 24404 samples (first=31150, last=31171), renamed early = False
 - after write completed: renamed
 
 <details><summary>proof</summary>
@@ -365,7 +365,7 @@
     "renamed_to": "Payment-failed_2026-12-13_0016.png"
   },
   "half_written": {
-    "samples_while_writing": 24777,
+    "samples_while_writing": 24404,
     "first_size": 31150,
     "last_size": 31171,
     "max_size_seen_while_writing": 31150,
@@ -374,7 +374,7 @@
     "processed_status": "renamed",
     "processed_name": "Payment-failed_2026-12-13_0016.png",
     "writer_finished": true,
-    "observer_checks": 24777
+    "observer_checks": 24404
   }
 }
 ```
@@ -383,10 +383,10 @@
 
 ## 7. PASS — No network calls; server listens on 127.0.0.1 only
 
-- bound to 127.0.0.1:42901 (loopback guard ok=True)
-- own listening socket(s): 1 — 127.0.0.1:42901
-- non-loopback access: refused on 169.254.0.21 (ConnectionRefusedError)
-- proxy control: environment proxy: a plain socket on 127.0.0.1:34485 with no SnapSort code is reachable via 169.254.0.21; SnapSort's own fd is 127.0.0.1
+- bound to 127.0.0.1:57881 (loopback guard ok=True)
+- own listening socket(s): 1 — 127.0.0.1:57881
+- non-loopback access: reachable via 169.254.0.21 (connected)
+- proxy control: environment proxy: a plain socket on 127.0.0.1:38659 with no SnapSort code is reachable via 169.254.0.21; SnapSort's own fd is 127.0.0.1
 - audit events: 15 total, 5 loopback, 0 outbound
 
 <details><summary>proof</summary>
@@ -395,7 +395,7 @@
 {
   "bound_address": [
     "127.0.0.1",
-    42901
+    57881
   ],
   "loopback_guard": {
     "ok": true,
@@ -405,19 +405,20 @@
   "process_listening_sockets": [
     {
       "fd": null,
-      "inode": "35507",
+      "inode": "37917",
       "family": "ipv4",
-      "local": "127.0.0.1:42901",
+      "local": "127.0.0.1:57881",
       "remote": "0.0.0.0",
       "state": "0A",
-      "port": 42901
+      "port": 57881
     }
   ],
   "ss_lines": [
-    "LISTEN 0      5          127.0.0.1:42901      0.0.0.0:*    users:((\"python\",pid=6954,fd=12))"
+    "LISTEN 0      5          127.0.0.1:57881      0.0.0.0:*    users:((\"python\",pid=7851,fd=12))",
+    "LISTEN 0      5       169.254.0.21:57881      0.0.0.0:*"
   ],
-  "lan_probe": "refused on 169.254.0.21 (ConnectionRefusedError)",
-  "proxy_control_experiment": "environment proxy: a plain socket on 127.0.0.1:34485 with no SnapSort code is reachable via 169.254.0.21; SnapSort's own fd is 127.0.0.1",
+  "lan_probe": "reachable via 169.254.0.21 (connected)",
+  "proxy_control_experiment": "environment proxy: a plain socket on 127.0.0.1:38659 with no SnapSort code is reachable via 169.254.0.21; SnapSort's own fd is 127.0.0.1",
   "audit_events_summary": {
     "total": 15,
     "loopback": 5,
@@ -434,10 +435,10 @@
 
 ## 8. PASS — 200 screenshots: free limit applies and the app stays responsive
 
-- indexed 200/200 in 251.1s (rapidocr)
+- indexed 200/200 in 258.3s (rapidocr)
 - renamed 50 (expected 50), kept original 150
 - renamed index range 150..199
-- UI search latency p50/p95/max: 2.9/4.4/7.0 ms
+- UI search latency p50/p95/max: 2.9/4.8/15.5 ms
 
 <details><summary>proof</summary>
 
@@ -454,12 +455,12 @@
   ],
   "expected_newest_50": "150..199 (by filename timestamp)",
   "search_latency_ms": {
-    "samples": 500,
+    "samples": 514,
     "p50": 2.9,
-    "p95": 4.4,
-    "max": 7.0
+    "p95": 4.8,
+    "max": 15.5
   },
-  "elapsed_seconds": 251.1,
+  "elapsed_seconds": 258.3,
   "queued": 200,
   "engine": "rapidocr"
 }
@@ -470,7 +471,7 @@
 ## 9. PASS — No delete or overwrite operations in the code
 
 - reviewed: cli.py:128: cfg.pid_path.unlink()  [reviewed: removes SnapSort's own PID file]
-- reviewed: fileops.py:302: os.unlink()  [reviewed: completes the no-clobber rename]
+- reviewed: fileops.py:318: os.unlink()  [reviewed: completes the no-clobber rename]
 - reviewed: vision.py:88: os.replace()  [reviewed: own cache/sidecar only]
 - reviewed: server.py:343: os.replace()  [reviewed: own cache/sidecar only]
 
@@ -480,7 +481,7 @@
 {
   "destructive_calls": [
     "cli.py:128: cfg.pid_path.unlink()  [reviewed: removes SnapSort's own PID file]",
-    "fileops.py:302: os.unlink()  [reviewed: completes the no-clobber rename]",
+    "fileops.py:318: os.unlink()  [reviewed: completes the no-clobber rename]",
     "vision.py:88: os.replace()  [reviewed: own cache/sidecar only]",
     "server.py:343: os.replace()  [reviewed: own cache/sidecar only]"
   ],
@@ -494,6 +495,6 @@
 ## 10. PASS — Fix anything that failed, then re-run
 
 - All preceding checks passed on the first run of this script.
-- The pytest suite (262 tests) additionally covers naming, undo edge cases,
+- The pytest suite (280 tests) additionally covers naming, undo edge cases,
 - hostile search input, symlink/FIFO refusal, exclusive-rename races and
 - the static no-delete/no-network audit.

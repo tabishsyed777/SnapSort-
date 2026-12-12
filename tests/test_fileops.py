@@ -252,3 +252,112 @@ class TestNoDestructiveHelpers:
         occurrences = [line for line in occurrences if "os.unlink(src)" in line or "os.unlink(" in line]
         assert len(occurrences) == 1, occurrences
         assert "os.unlink(src)" in occurrences[0]
+
+
+class TestPrimitiveFallbacks:
+    """The exclusive rename must degrade to the safe fallback, never to os.rename."""
+
+    def test_missing_symbol_falls_back_to_link(self, tmp_path, monkeypatch):
+        from snapsort import fileops as ops
+
+        # Pretend this libc has no renameat2/renamex_np at all.
+        monkeypatch.setattr(ops, "_symbol", lambda name: None)
+        src = tmp_path / "a.png"
+        dst = tmp_path / "b.png"
+        src.write_bytes(b"payload")
+        ops.rename_no_clobber(src, dst)
+        assert dst.read_bytes() == b"payload"
+        assert not src.exists()
+
+    def test_fallback_still_refuses_overwrite(self, tmp_path, monkeypatch):
+        from snapsort import fileops as ops
+
+        monkeypatch.setattr(ops, "_symbol", lambda name: None)
+        src = tmp_path / "a.png"
+        dst = tmp_path / "b.png"
+        src.write_bytes(b"NEW")
+        dst.write_bytes(b"OLD")
+        with pytest.raises(FileExistsError):
+            ops.rename_no_clobber(src, dst)
+        assert dst.read_bytes() == b"OLD"
+        assert src.exists()
+
+    def test_exdev_falls_back(self, tmp_path, monkeypatch):
+        from snapsort import fileops as ops
+
+        calls = {"n": 0}
+
+        def fake_symbol(name):
+            def fn(*args):
+                calls["n"] += 1
+                import ctypes
+                ctypes.set_errno(18)  # EXDEV
+                return -1
+            return fn
+
+        monkeypatch.setattr(ops, "_symbol", fake_symbol)
+        src = tmp_path / "a.png"
+        dst = tmp_path / "b.png"
+        src.write_bytes(b"data")
+        ops.rename_no_clobber(src, dst)
+        assert calls["n"] == 1
+        assert dst.read_bytes() == b"data"
+
+    def test_darwin_branch_is_selected_on_macos(self, tmp_path, monkeypatch):
+        """Simulate sys.platform == 'darwin' and prove renamex_np(RENAME_EXCL) is called."""
+        import ctypes
+        import sys as _sys
+
+        from snapsort import fileops as ops
+
+        seen = {}
+
+        def fake_symbol(name):
+            def fn(src, dst, flags):
+                seen["name"] = name
+                seen["flags"] = flags
+                # Real exclusive rename so the test also checks the result.
+                return 0 if _real(src, dst) else -1
+            return fn
+
+        def _real(src, dst):
+            import os as _os
+            try:
+                _os.link(src, dst)
+            except FileExistsError:
+                ctypes.set_errno(17)
+                return False
+            _os.unlink(src)
+            return True
+
+        monkeypatch.setattr(ops, "_symbol", fake_symbol)
+        monkeypatch.setattr(_sys, "platform", "darwin")
+        src = tmp_path / "a.png"
+        dst = tmp_path / "b.png"
+        src.write_bytes(b"mac path")
+        ops.rename_no_clobber(src, dst)
+        assert seen["name"] == "renamex_np"
+        assert seen["flags"] == 4  # RENAME_EXCL
+        assert dst.read_bytes() == b"mac path"
+
+    def test_darwin_branch_reports_eexist(self, tmp_path, monkeypatch):
+        import ctypes
+        import sys as _sys
+
+        from snapsort import fileops as ops
+
+        def fake_symbol(name):
+            def fn(src, dst, flags):
+                ctypes.set_errno(17)  # EEXIST
+                return -1
+            return fn
+
+        monkeypatch.setattr(ops, "_symbol", fake_symbol)
+        monkeypatch.setattr(_sys, "platform", "darwin")
+        src = tmp_path / "a.png"
+        dst = tmp_path / "b.png"
+        src.write_bytes(b"A")
+        dst.write_bytes(b"B")
+        with pytest.raises(FileExistsError):
+            ops.rename_no_clobber(src, dst)
+        assert dst.read_bytes() == b"B"

@@ -21,15 +21,15 @@ Everything that decides what happens to your files:
 * loopback binding + guards, CSP, id-only file serving, no outbound sockets
 * the full CLI, `doctor`, `launchd` plist rendering
 
-262 automated tests plus 10 end-to-end acceptance checks (`scripts/qa_check.py`).
+280 automated tests plus 10 end-to-end acceptance checks (`scripts/qa_check.py`).
 
 ## NOT executed on macOS
 
 | Area | Status | Why it matters / what to do first |
 | --- | --- | --- |
-| **`renamex_np(2)` with `RENAME_EXCL`** | Code written, never executed. Linux used `renameat2`; the macOS branch is only exercised by the link+unlink fallback in tests. | Run the test suite on the Mac (`python -m pytest -q`) — `test_rename_no_clobber` covers it. If `renamex_np` misbehaves, the fallback path is automatically used, and it is already tested. |
-| **Apple Vision OCR** | The Swift helper (`tools/vision_helper.swift`) was written but **could not be compiled** (no `swiftc` here). No real Vision output was ever parsed. | `snapsort doctor` will compile it on first run; `snapsort run` logs `OCR=vision`. If compilation fails, SnapSort falls back to RapidOCR automatically. Test: take a screenshot, confirm the rename, then `snapsort doctor`. |
-| **Vision → line grouping** | Never observed. Vision returns one observation per line, which is what the parser assumes. | Compare a few renamed files against the screenshot text. RapidOCR was exercised for real and produces correct headings on all fixtures. |
+| **`renamex_np(2)` with `RENAME_EXCL`** | Never executed against a real macOS kernel. The Darwin branch *is* covered by tests that force `sys.platform == "darwin"` and assert `renamex_np` is called with `RENAME_EXCL=4`, that `EEXIST` becomes `FileExistsError`, and that a missing symbol falls back to `link()`+`unlink()`. | Run the suite on the Mac for the real syscall: `python -m pytest tests/test_fileops.py -q`. |
+| **Apple Vision OCR** | The Swift helper (`tools/vision_helper.swift`) could **not be compiled** (no `swiftc` here), so no real Vision output was ever parsed. Its JSON contract *is* tested: `tests/test_vision_contract.py` feeds the documented helper output through the real parser and asserts text, confidence, bounding-box height (which drives heading selection) and graceful handling of empty/malformed output and helper exit codes. | `snapsort doctor` compiles it on first run; `snapsort run` logs `OCR=vision`. If compilation fails, SnapSort falls back to RapidOCR automatically. Test: take a screenshot, confirm the rename, run `snapsort doctor`. |
+| **Vision → line grouping** | Never observed against real Vision output. Vision returns one observation per line, which is what the parser assumes (RapidOCR's multi-box grouping is tested separately with real output). | Compare a few renamed files against the screenshot text. |
 | **`defaults read com.apple.screencapture location`** | Parser is unit-tested with synthetic strings; the real `defaults` binary does not exist here. | `snapsort doctor` prints the raw value and the resolved folder. If your screenshots go to a custom folder (or iCloud Drive), confirm the printed path. |
 | **launchd agent (`snapsort start`)** | Plist is rendered and validated as XML; `launchctl` was never invoked. | Run `snapsort start`, then `launchctl print gui/$UID/com.snapsort.agent`, then `snapsort status`. |
 | **Menu-bar app (`snapsort menubar`)** | `rumps` was not installed here; the module only falls back with a clear message. | `pip install rumps` then `snapsort menubar`. Icon, menu items and notifications need a human click-through. |
@@ -45,7 +45,7 @@ Everything that decides what happens to your files:
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,menubar]"
-python -m pytest -q                 # expect 262 passed
+python -m pytest -q                 # expect 280 passed
 snapsort doctor                     # Vision should compile; folder should be readable
 mkdir -p ~/snapsort-test && cd ~/snapsort-test
 snapsort run --watch-dir ~/snapsort-test --open

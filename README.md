@@ -140,7 +140,7 @@ auto|vision|rapidocr|text`, `--pro`, `-v`.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,rapidocr]"
-python -m pytest -q                      # 262 tests, ~1 min
+python -m pytest -q                      # 280 tests, ~1 min
 python scripts/qa_check.py --engine rapidocr   # the 10 product checks + proof
 ```
 

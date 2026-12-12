@@ -260,10 +260,25 @@ def _load_libc() -> ctypes.CDLL | None:
 _libc = _load_libc()
 
 
+def _symbol(name: str):
+    """Fetch a libc symbol, or None when the platform does not have it.
+
+    ``ctypes`` raises AttributeError (not OSError) for a missing symbol, which
+    must fall through to the portable fallback rather than crash.
+    """
+    if _libc is None:
+        return None
+    try:
+        return getattr(_libc, name)
+    except AttributeError:  # pragma: no cover - depends on libc
+        return None
+
+
 def _rename_macos(src: bytes, dst: bytes) -> None:
     """Use renamex_np(2) with RENAME_EXCL so an existing destination is an error."""
-    assert _libc is not None
-    fn = _libc.renamex_np
+    fn = _symbol("renamex_np")
+    if fn is None:  # pragma: no cover
+        raise OSError(errno.ENOSYS, "renamex_np unavailable")
     fn.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
     fn.restype = ctypes.c_int
     ctypes.set_errno(0)
@@ -274,8 +289,9 @@ def _rename_macos(src: bytes, dst: bytes) -> None:
 
 def _rename_linux(src: bytes, dst: bytes) -> None:
     """Use renameat2(2) with RENAME_NOREPLACE (glibc >= 2.28)."""
-    assert _libc is not None
-    fn = _libc.renameat2
+    fn = _symbol("renameat2")
+    if fn is None:  # pragma: no cover
+        raise OSError(errno.ENOSYS, "renameat2 unavailable")
     fn.argtypes = [
         ctypes.c_int,
         ctypes.c_char_p,
