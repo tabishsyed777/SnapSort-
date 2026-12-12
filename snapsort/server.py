@@ -20,7 +20,6 @@ from __future__ import annotations
 import io
 import json
 import logging
-import math
 import mimetypes
 import os
 import threading
@@ -429,8 +428,7 @@ def _serveable(path: Path) -> bool:
 
 
 def _server_label(server: SnapSortHTTPServer) -> str:
-    host, port = server.server_address[0], server.server_address[1]
-    return f"127.0.0.1:{port}"
+    return f"127.0.0.1:{server.server_address[1]}"
 
 
 def _urlquote(text: str) -> str:

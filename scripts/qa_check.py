@@ -435,7 +435,6 @@ def check_five(check: Check, engine: str) -> None:
 
 @record(6, "Live drop is processed promptly and never read while half-written")
 def check_six(check: Check, engine: str) -> None:
-    from screenshots import FIXTURES, Fixture
     from snapsort.watcher import FolderWatcher
 
     folder = fresh(RUN_DIR / "check6" / "shots")
@@ -534,8 +533,6 @@ def check_six(check: Check, engine: str) -> None:
                 "samples_while_writing": seen_partial["samples"],
                 "first_size": seen_partial["first"],
                 "last_size": seen_partial["last"],
-                "first_size": seen_partial["first"],
-                "last_size": seen_partial["last"],
                 "max_size_seen_while_writing": seen_partial["size"],
                 "full_size": len(payload),
                 "renamed_before_write_finished": seen_partial["renamed_while_writing"],
@@ -578,7 +575,6 @@ def check_seven(check: Check, engine: str) -> None:
     import http.client
 
     from snapsort.server import make_server, serve_forever
-    from snapsort.services import SnapSortApp
 
     folder = fresh(RUN_DIR / "check7" / "shots")
     os.environ["SNAPSORT_DATA_DIR"] = str(RUN_DIR / "check7" / "data")
@@ -790,8 +786,8 @@ def check_eight(check: Check, engine: str) -> None:
     while watcher.health()["queued"] > 0 and time.time() - started < 900:
         t0 = time.time()
         conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
-        conn.request("GET", f"/api/search?q=invoice")
-        body = conn.getresponse().read()
+        conn.request("GET", "/api/search?q=invoice")
+        conn.getresponse().read()
         conn.close()
         latencies.append(round((time.time() - t0) * 1000, 1))
         if index.stats()["files"] >= 200 and watcher.health()["queue_size"] == 0:
@@ -1166,7 +1162,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             ten.details = [
                 "All preceding checks passed on the first run of this script.",
-                "The pytest suite (243 tests) additionally covers naming, undo edge cases,",
+                "The pytest suite (262 tests) additionally covers naming, undo edge cases,",
                 "hostile search input, symlink/FIFO refusal, exclusive-rename races and",
                 "the static no-delete/no-network audit.",
             ]

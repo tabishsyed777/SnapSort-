@@ -41,18 +41,23 @@ Or use the menu bar icon:
 snapsort menubar   # ◱ icon: Open search · Search… · Undo last rename · Reveal folder
 ```
 
-### Without Apple Vision
+### OCR engines
 
-SnapSort prefers **Apple Vision** (via a tiny Swift helper compiled on first
-run with Xcode Command Line Tools). Where `swiftc` is unavailable, or on Intel
-Macs, it falls back automatically to **RapidOCR** (ONNX Runtime, CPU, models
-bundled in the wheel — still 100% offline):
+SnapSort reads text entirely on-device. It picks the first engine that works:
+
+1. **Apple Vision** (default on macOS) — a tiny Swift helper compiled on first
+   run with the Xcode Command Line Tools. No Python OCR dependency needed.
+2. **RapidOCR** — ONNX Runtime on CPU with models bundled inside the wheel (no
+   download at runtime). This is the automatic fallback on Intel Macs, when
+   `swiftc` is missing, and on Linux/CI.
 
 ```bash
 pip install -r requirements.txt      # Pillow, watchdog, rapidocr-onnxruntime
 ```
 
-`snapsort doctor` prints which engine is in use and why.
+If neither is available the app still starts, still indexes filenames, and
+leaves every file untouched rather than renaming it badly — `snapsort doctor`
+and the startup log tell you which engine was chosen and why.
 
 ---
 
@@ -135,7 +140,7 @@ auto|vision|rapidocr|text`, `--pro`, `-v`.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,rapidocr]"
-python -m pytest -q                      # 243 tests, ~1 min
+python -m pytest -q                      # 262 tests, ~1 min
 python scripts/qa_check.py --engine rapidocr   # the 10 product checks + proof
 ```
 

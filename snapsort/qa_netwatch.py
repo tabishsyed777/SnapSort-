@@ -80,7 +80,6 @@ class NetworkAudit:
 
     def stop(self) -> list[str]:
         """Stop recording and return the events (audit hooks cannot be removed)."""
-        global _GUARD
         self._installed = False
         record = list(self.events)
         return record

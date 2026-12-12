@@ -12,6 +12,7 @@ dist/
 # Local runtime data (never commit the index, logs or test folders)
 .snapsort-dev/
 qa-artifacts/
+!docs/qa/
 *.png
 !docs/**/*.png
 !tests/fixtures/*.png

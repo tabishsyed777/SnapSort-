@@ -22,13 +22,12 @@ import logging
 import os
 import signal
 import sys
-import time
 import webbrowser
 from dataclasses import asdict
 from pathlib import Path
 
 from . import __version__
-from .config import FREE_LIMIT, Config, load_config, save_config, support_dir
+from .config import Config, load_config
 from .index import Index, parse_undo_count
 from .ocr import NullEngine, get_engine
 from .pipeline import Pipeline, undo_last
@@ -157,6 +156,13 @@ def cmd_status(args: argparse.Namespace) -> int:
     index = Index(cfg.db_path)
     try:
         stats = index.stats()
+        server = _probe_server(cfg.port)
+        # Report the engine the *running* server uses; fall back to the local
+        # resolution when nothing is running.
+        engine_name = (
+            (server or {}).get("engines", {}).get("ocr")
+            or getattr(get_engine(cfg), "name", "unknown")
+        )
         payload = {
             "version": __version__,
             "data_dir": str(cfg.data_dir),
@@ -168,8 +174,8 @@ def cmd_status(args: argparse.Namespace) -> int:
             "renamed": stats["renamed"],
             "indexed": stats["files"],
             "undoable": index.undoable_count(),
-            "server": _probe_server(cfg.port),
-            "engine": getattr(get_engine(cfg), "name", "unknown"),
+            "server": server,
+            "engine": engine_name,
         }
     finally:
         index.close()
@@ -183,7 +189,20 @@ def cmd_status(args: argparse.Namespace) -> int:
         print(f"  indexed     {payload['indexed']} screenshots, {payload['renamed']} renamed")
         print(f"  undoable    {payload['undoable']} rename(s)")
         print(f"  ocr engine  {payload['engine']}")
-        print(f"  server      {payload['server'] or 'not running'}")
+        server = payload["server"]
+        if server:
+            watcher = server.get("watcher") or {}
+            print(
+                f"  server      {server['bound_to']} (loopback only: "
+                f"{server.get('loopback_only', {}).get('ok')})"
+            )
+            print(
+                f"  watcher     alive={watcher.get('alive')} "
+                f"queue={watcher.get('queue_size')} processed={watcher.get('processed')} "
+                f"errors={watcher.get('errors')}"
+            )
+        else:
+            print(f"  server      not running on 127.0.0.1:{cfg.port}")
     return 0
 
 
@@ -304,6 +323,36 @@ def _probe_server(port: int) -> dict | None:
 # ---------------------------------------------------------------------------
 
 
+GLOBAL_OPTIONS = ("--data-dir", "--watch-dir", "--port", "--engine", "--pro", "-v", "--verbose", "--version")
+
+
+def _hoist_global_options(argv: list[str]) -> list[str]:
+    """Let global flags appear after the subcommand too.
+
+    ``snapsort run --watch-dir ~/Shots`` is the natural thing to type, so the
+    flags are moved in front of the subcommand when argparse would otherwise
+    reject them. Values attached with ``=`` are handled as one token.
+    """
+    if not argv:
+        return argv
+    hoisted: list[str] = []
+    rest: list[str] = []
+    index = 0
+    while index < len(argv):
+        token = argv[index]
+        name = token.split("=", 1)[0]
+        if name in GLOBAL_OPTIONS:
+            hoisted.append(token)
+            if "=" not in token and name not in ("--pro", "-v", "--verbose"):
+                if index + 1 < len(argv):
+                    hoisted.append(argv[index + 1])
+                    index += 1
+        else:
+            rest.append(token)
+        index += 1
+    return hoisted + rest
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="snapsort",
@@ -363,7 +412,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
-    args = parser.parse_args(argv)
+    raw = list(sys.argv[1:] if argv is None else argv)
+    args = parser.parse_args(_hoist_global_options(raw))
     return int(args.func(args) or 0)
 
 

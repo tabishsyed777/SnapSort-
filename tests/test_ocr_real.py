@@ -7,12 +7,9 @@ Skipped automatically when RapidOCR is not installed (``pip install -e .[rapidoc
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import pytest
 
 from snapsort.index import Index
-from snapsort.ocr import get_engine
 from snapsort.ocr.rapid import RapidOcrEngine, _group_into_lines
 from snapsort.pipeline import Pipeline, undo_last
 

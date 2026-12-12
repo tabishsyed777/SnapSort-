@@ -7,10 +7,10 @@ Vision feeds on macOS) on freshly rendered screenshots.
 - Run: `python scripts/qa_check.py --engine rapidocr`
 - Platform: Linux (Debian 12, Python 3.11, 2 vCPU) — see
   [`docs/MACOS.md`](MACOS.md) for what that leaves untested
-- Report: `qa-artifacts/run-20261212-193551/` (`REPORT.md`, `report.json`,
+- Report: `docs/qa/` (copy of the run folder) and `qa-artifacts/run-20261212-200008/` (`REPORT.md`, `report.json`,
   `sockets.txt`, `network-trace.txt`, `code-audit.txt`)
 - **Result: 10 / 10 passed**
-- Full test suite: **243 passed** (`python -m pytest`)
+- Full test suite: **262 passed** (`python -m pytest`)
 
 | # | Check | Result |
 | --- | --- | --- |
@@ -163,5 +163,5 @@ Five real issues surfaced during this QA pass and were fixed before the final ru
 | unit tests | `unique_destination` ignored reserved names; FIFO open could hang the worker | Fixed the comparison; added `is_safe_regular_file()` + `O_NONBLOCK` |
 | QA harness | Check discovered the sandbox port proxy and mis-reported it as an exposure | `/proc`-based fd inspection + control-socket experiment |
 
-The final run above passed all ten on the first attempt, as did the 243-test suite.
+The final run above passed all ten on the first attempt, as did the 262-test suite.
 

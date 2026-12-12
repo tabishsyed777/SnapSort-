@@ -5,7 +5,6 @@ from __future__ import annotations
 import shutil
 import sqlite3
 import sys
-from pathlib import Path
 
 from .config import Config
 from .folders import _defaults_read_location
@@ -34,7 +33,6 @@ def run_doctor(cfg: Config, verbose: bool = False) -> int:
         problems.append("screenshot folder missing or unreadable — check macOS Privacy & Security → Files and Folders")
 
     # 2. Index
-    data_ok = True
     try:
         cfg.data_dir.mkdir(parents=True, exist_ok=True)
         index = Index(cfg.db_path)
@@ -42,7 +40,6 @@ def run_doctor(cfg: Config, verbose: bool = False) -> int:
         index.close()
         print(f"  index             : {cfg.db_path} ({stats['files']} rows) {_tick(True)}")
     except (OSError, sqlite3.Error) as exc:
-        data_ok = False
         print(f"  index             : FAIL ({exc})")
         problems.append(f"index not writable: {exc}")
 
@@ -85,7 +82,7 @@ def run_doctor(cfg: Config, verbose: bool = False) -> int:
         # A busy port is not a binding problem; report it as informational.
         binding_ok = "Address already in use" in str(exc) or "bind" in str(exc)
         print(f"  server binding    : checked at runtime ({exc})")
-    print(f"  network           : no outbound calls; UI uses relative URLs only")
+    print("  network           : no outbound calls; UI uses relative URLs only")
     if not binding_ok:
         problems.append("search server could not confirm a loopback-only bind")
 

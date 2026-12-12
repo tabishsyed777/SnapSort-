@@ -5,8 +5,6 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
-from pathlib import Path
-
 import pytest
 
 from snapsort.cli import main
@@ -160,3 +158,84 @@ class TestReindex:
         capsys.readouterr()
         assert main(base) == 0
         assert "0 renamed" in capsys.readouterr().out
+
+
+class TestArgumentErgonomics:
+    """Global flags must work before *or* after the subcommand."""
+
+    @pytest.mark.parametrize(
+        "argv",
+        [
+            ["--engine", "text", "status"],
+            ["status", "--engine", "text"],
+            ["status", "--engine=text"],
+        ],
+    )
+    def test_global_flag_positions(self, cfg_factory, argv, capsys):
+        cfg = cfg_factory()
+        base = ["--data-dir", str(cfg.data_dir), "--watch-dir", str(cfg.watch_dir)]
+        assert main(argv + base) in (0, 1, 2)
+        assert capsys.readouterr().out != ""
+
+    def test_hoist_moves_values_with_flags(self):
+        from snapsort.cli import _hoist_global_options
+
+        assert _hoist_global_options(["run", "--port", "9000", "--open"]) == [
+            "--port", "9000", "run", "--open"
+        ]
+        assert _hoist_global_options(["run", "--port=9000"]) == ["--port=9000", "run"]
+        assert _hoist_global_options(["run", "--pro"]) == ["--pro", "run"]
+        assert _hoist_global_options([]) == []
+
+    def test_status_shows_running_server(self, cfg_factory, capsys):
+        """status must report the port it was given, not the default."""
+        import threading
+
+        from snapsort.index import Index
+        from snapsort.ocr import get_engine
+        from snapsort.pipeline import Pipeline
+        from snapsort.server import make_server, serve_forever
+
+        cfg = cfg_factory()
+        index = Index(cfg.db_path)
+        pipeline = Pipeline(cfg, index, get_engine(cfg))
+        server = make_server(cfg, index, pipeline, port=0)
+        port = server.server_address[1]
+        thread = threading.Thread(target=serve_forever, args=(server,), daemon=True)
+        thread.start()
+        try:
+            code = main(["--data-dir", str(cfg.data_dir), "--watch-dir", str(cfg.watch_dir),
+                         "--engine", "text", "--port", str(port), "status", "--json"])
+            payload = json.loads(capsys.readouterr().out)
+            assert code == 0
+            assert payload["server"]["bound_to"] == f"127.0.0.1:{port}"
+            assert payload["server"]["loopback_only"]["ok"] is True
+        finally:
+            server.shutdown()
+            server.server_close()
+            index.close()
+
+    def test_status_uses_running_engine(self, cfg_factory, capsys):
+        import threading
+
+        from snapsort.index import Index
+        from snapsort.ocr import get_engine
+        from snapsort.pipeline import Pipeline
+        from snapsort.server import make_server, serve_forever
+
+        cfg = cfg_factory()
+        index = Index(cfg.db_path)
+        index.set_meta("engine", "text")
+        pipeline = Pipeline(cfg, index, get_engine(cfg))
+        server = make_server(cfg, index, pipeline, port=0)
+        port = server.server_address[1]
+        threading.Thread(target=serve_forever, args=(server,), daemon=True).start()
+        try:
+            main(["--data-dir", str(cfg.data_dir), "--watch-dir", str(cfg.watch_dir),
+                  "--engine", "text", "--port", str(port), "status", "--json"])
+            payload = json.loads(capsys.readouterr().out)
+            assert payload["engine"] == "text"
+        finally:
+            server.shutdown()
+            server.server_close()
+            index.close()

@@ -6,15 +6,12 @@ import hashlib
 import os
 from pathlib import Path
 
-import pytest
-
 from snapsort import fileops
 from snapsort.index import Index
 from snapsort.ocr import get_engine
 from snapsort.pipeline import (
     ST_NEEDS_PRO,
     ST_RENAMED,
-    ST_UNCHANGED,
     Pipeline,
     undo_last,
 )
@@ -236,7 +233,7 @@ class TestUndo:
         cfg = cfg_factory()
         index, pipeline = build(cfg)
         original = make_screenshot("duplicate_a", name="Screenshot 2026-12-01 at 09.00.00.png")
-        result = pipeline.process(original)
+        assert pipeline.process(original).renamed
         # A brand-new capture lands with the same name as the original.
         newcomer = cfg.watch_dir / original.name
         newcomer.write_bytes(b"brand new capture")
@@ -256,8 +253,8 @@ class TestUndo:
     def test_undo_skips_when_renamed_file_is_gone(self, cfg_factory, make_screenshot):
         cfg = cfg_factory()
         index, pipeline = build(cfg)
-        result = pipeline.process(make_screenshot("payment_error"))
-        os.unlink(result.new_path)  # simulate the user moving it to the Trash
+        renamed = pipeline.process(make_screenshot("payment_error"))
+        os.unlink(renamed.new_path)  # simulate the user moving it to the Trash
         outcome = undo_last(index, 1)
         assert outcome.undone == []
         assert outcome.skipped and "no longer at" in outcome.skipped[0][1]

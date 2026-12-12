@@ -27,11 +27,12 @@ dev = ["pytest>=8.0"]
 [project.scripts]
 snapsort = "snapsort.cli:main"
 
-[tool.setuptools]
-packages = ["snapsort"]
+[tool.setuptools.packages.find]
+include = ["snapsort*"]
 
 [tool.setuptools.package-data]
 snapsort = ["web/*"]
+"snapsort.ocr" = ["*.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

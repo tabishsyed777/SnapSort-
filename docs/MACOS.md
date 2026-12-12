@@ -21,7 +21,7 @@ Everything that decides what happens to your files:
 * loopback binding + guards, CSP, id-only file serving, no outbound sockets
 * the full CLI, `doctor`, `launchd` plist rendering
 
-243 automated tests plus 10 end-to-end acceptance checks (`scripts/qa_check.py`).
+262 automated tests plus 10 end-to-end acceptance checks (`scripts/qa_check.py`).
 
 ## NOT executed on macOS
 
@@ -45,7 +45,7 @@ Everything that decides what happens to your files:
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,menubar]"
-python -m pytest -q                 # expect 243 passed
+python -m pytest -q                 # expect 262 passed
 snapsort doctor                     # Vision should compile; folder should be readable
 mkdir -p ~/snapsort-test && cd ~/snapsort-test
 snapsort run --watch-dir ~/snapsort-test --open

@@ -1,0 +1,8 @@
+process fds (authoritative):
+fd None: inode 35507 ipv4
+
+ss output for the port:
+LISTEN 0      5          127.0.0.1:42901      0.0.0.0:*    users:(("python",pid=6954,fd=12))
+
+LAN probe: refused on 169.254.0.21 (ConnectionRefusedError)
+proxy proof: environment proxy: a plain socket on 127.0.0.1:34485 with no SnapSort code is reachable via 169.254.0.21; SnapSort's own fd is 127.0.0.1

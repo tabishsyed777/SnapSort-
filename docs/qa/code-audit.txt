@@ -1,0 +1,10 @@
+{
+  "destructive_calls": [
+    "cli.py:128: cfg.pid_path.unlink()  [reviewed: removes SnapSort's own PID file]",
+    "fileops.py:302: os.unlink()  [reviewed: completes the no-clobber rename]",
+    "vision.py:88: os.replace()  [reviewed: own cache/sidecar only]",
+    "server.py:343: os.replace()  [reviewed: own cache/sidecar only]"
+  ],
+  "overwrite_findings": [],
+  "rule": "renames use rename_no_clobber (RENAME_EXCL / RENAME_NOREPLACE / link+unlink)"
+}

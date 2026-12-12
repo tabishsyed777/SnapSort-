@@ -26,7 +26,7 @@ import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Iterable
+from typing import Callable
 
 from . import fileops, times
 from .config import Config, FREE_LIMIT
@@ -36,7 +36,6 @@ from .pipeline import (
     ST_NEEDS_PRO,
     Pipeline,
     ProcessResult,
-    undo_last,
 )
 
 log = logging.getLogger(__name__)

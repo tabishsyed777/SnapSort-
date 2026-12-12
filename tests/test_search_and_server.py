@@ -238,7 +238,6 @@ class TestServer:
 
     def test_only_loopback_peer_may_call_undo(self, server, monkeypatch):
         """Even if something reaches us, a non-loopback peer gets nothing."""
-        handler_cls = type(server.RequestHandlerClass)
         # Sanity: the real API works from loopback.
         status, payload = self.post(server, "/api/undo", {"count": 1})
         assert status == 200 and payload["undone"]
@@ -284,8 +283,6 @@ class TestServer:
 class TestNoOutboundNetworkCode:
     def test_source_has_no_outbound_http_clients(self):
         """Nothing in the app may open an outbound connection."""
-        import inspect
-
         import snapsort.pipeline
         import snapsort.ocr.rapid
         import snapsort.ocr.vision
