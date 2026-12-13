@@ -1,0 +1,63 @@
+.review-page,.rv-section{--rv-muted:#625e78;--rv-accent:#5844d9;--rv-star:#c67a0a;--rv-blank:#d6d3e1;font-size:16px}
+.review-page{min-height:100vh;background:radial-gradient(ellipse at 6% 42%,#d8d1ff66,transparent 47%),radial-gradient(ellipse at 93% 85%,#ffdcd647,transparent 40%),var(--paper)}
+.review-nav,.review-layout,.rv-section{width:min(1100px,88%);margin:auto}
+.review-nav,.rv-title,.rv-check,.rv-score,.rv-stars,.share-link,.rv-field{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.review-nav{padding:30px 0}
+.review-layout,.rv-section{display:grid;grid-template-columns:1fr 1.24fr;align-items:center;gap:clamp(36px,7vw,104px);padding:4vh 0 8vh}
+.rv-section{padding:80px 0}
+.rv-kicker{font-weight:700;color:var(--rv-accent);letter-spacing:1.9px;text-transform:uppercase;font-size:.8rem}
+.review-intro h1,.rv-section h2{font-size:clamp(3rem,5.7vw,5.3rem);letter-spacing:-.065em;line-height:1.01;margin:20px 0;font-weight:600}
+.rv-section h2{font-size:clamp(2.35rem,4vw,3.6rem)}
+.review-intro em,.rv-section em{display:block;color:transparent;font-style:normal;background:var(--accent);background-clip:text;padding-bottom:.08em}
+.rv-section p,.review-intro p,.rv-note,#rv-done p{color:var(--rv-muted);line-height:1.6;max-width:43ch}
+.review-panel,.rv-section .rv-summary{border-radius:26px;border:1px solid var(--line);padding:clamp(22px,3.1vw,42px);background:var(--card);box-shadow:0 14px 60px #30245f0d}
+.review-panel h2{font-size:1.75rem;line-height:1.15;letter-spacing:-.05em;margin:0 0 24px}
+.review-panel label,.rv-field>span,.rv-score{font-size:.94rem;font-weight:550}
+.review-panel textarea,.review-panel #review-name{display:block;width:100%;font:inherit;font-size:1rem;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 14px;margin:7px 0 16px;resize:vertical;color:var(--ink)}
+.review-panel textarea::placeholder,.review-panel input::placeholder{color:var(--rv-muted)}
+.rv-check{justify-content:flex-start;cursor:pointer}
+.rv-check input{accent-color:var(--indigo);width:18px;height:18px;flex:none;margin:0}
+.rv-note,.rv-summary p{font-size:.86rem}
+#review-ratings{padding:3px 0 13px}
+.rv-field{padding:5px 0}
+.rv-stars{gap:1px;position:relative}
+.rv-stars label{cursor:pointer;display:grid;place-items:center;position:relative;width:35px;height:38px}
+.rv-stars input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.rv-stars svg{width:27px;fill:var(--rv-blank);pointer-events:none}
+.rv-stars label.lit svg{fill:#f7ab29}
+.rv-stars label:focus-within,.review-page :focus-visible,.rv-section :focus-visible{outline:3px solid var(--rv-accent);outline-offset:2px;border-radius:7px}
+.review-panel .button,.rv-section .button{font-size:1rem}
+.review-panel .button{width:100%}
+.review-panel button:disabled{opacity:.6}
+#review-error{color:#c33755;margin-bottom:0}
+#review-error:empty{display:none}
+.share-link{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-size:.9rem;font-weight:550;cursor:pointer;gap:8px}
+.review-intro .rv-summary{margin-top:38px;border-top:1px solid var(--line);padding-top:22px}
+.rv-title{font-size:1.2rem;letter-spacing:-.025em;margin-bottom:16px}
+.rv-score{display:grid;grid-template-columns:1fr auto 50px;padding:9px 0;gap:12px}
+.rv-score b{text-align:right;font-variant-numeric:tabular-nums}
+.rv-strip{font-size:1.28rem;line-height:1.25;letter-spacing:.07em;background:linear-gradient(90deg,var(--rv-star) var(--fill),var(--rv-blank) var(--fill));background-clip:text;color:transparent}
+.rv-summary p{margin:12px 0 0}
+#rv-invite{max-width:480px;margin:24px auto 0;padding:18px;background:var(--card);border-radius:18px;font-size:1rem;color:var(--ink)}
+#rv-invite a{color:var(--rv-accent);text-decoration:underline;font-weight:650;display:inline-block;margin-top:10px}
+@media(max-width:880px){.review-layout,.rv-section{grid-template-columns:1fr;max-width:580px}.review-intro .rv-summary{display:none}.review-layout:has(#rv-done:not([hidden])) .rv-summary{display:block}.review-intro h1{font-size:3rem;margin:12px 0}.review-intro em{display:inline}.review-layout{padding-top:12px;gap:15px}.review-nav{padding:22px 0}.rv-section{padding:50px 0}}
+@media(max-width:510px){.rv-field{align-items:flex-start;flex-direction:column;gap:1px}.rv-stars label{width:42px;height:42px}.review-nav .share-link{font-size:.8rem;padding:9px}.rv-score{gap:5px;grid-template-columns:1fr auto 36px;font-size:.87rem}.rv-strip{font-size:1rem}.review-nav .brand{font-size:18px}.review-panel{padding:20px}.rv-section .rv-summary{padding:15px}}
+@media(prefers-color-scheme:dark){.review-page,.rv-section{--rv-muted:#c3bfd6;--rv-accent:#b4aaff;--rv-star:#ffb43a;--rv-blank:#514f64;--accent:linear-gradient(120deg,#998cff,#cb9aff)}.review-page{background:radial-gradient(ellipse at 8% 37%,#41347666,transparent 50%),var(--paper)}.review-panel .primary,.rv-section .primary{background:linear-gradient(110deg,#4f46e5,#7c3aed)}#review-error{color:#ff96aa}}
+
+.rv-section{row-gap:28px;padding:52px 0}
+.rv-section>div,.rv-list article{min-width:0}
+.rv-feed{grid-column:1/-1}
+.rv-bar,.rv-list article>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rv-bar{margin-bottom:14px}
+.rv-bar span{font-size:13px;margin:0 12px;color:var(--rv-muted)}
+.rv-feed button{cursor:pointer;color:var(--rv-accent);background:transparent;font-size:14px;font-weight:600;padding:6px 0;border:0}
+.rv-bar button{height:36px;width:36px;border:1px solid var(--line);background:var(--card);border-radius:50%;font-size:18px}
+.rv-bar button:disabled{opacity:.35;cursor:default}
+.rv-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rv-list article{background:var(--card);position:relative;padding:19px 22px;border-radius:15px;border:1px solid var(--line);overflow-wrap:anywhere;font-size:15px}
+.rv-list article:before,.rv-list article:after{content:"";position:absolute;top:18px;height:22px;width:5px;border:2px solid var(--rv-accent);opacity:.48}
+.rv-list article:before{left:0;border-right:0}
+.rv-list article:after{right:0;border-left:0}
+.rv-list article span{white-space:nowrap;font-size:13px;color:var(--rv-accent);font-weight:650}
+.rv-list article p{font-size:14px;line-height:1.55;margin:10px 0 0;white-space:pre-line}
+@media(max-width:739px){.rv-list{grid-template-columns:1fr}.rv-section{padding:34px 0}}

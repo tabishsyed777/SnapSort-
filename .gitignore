@@ -17,3 +17,16 @@ qa-artifacts/
 !docs/**/*.png
 !tests/fixtures/*.png
 .DS_Store
+
+# Mac builds and Cloudflare runtime
+*.dmg
+*.app/
+Mac-Build.*/
+node_modules/
+.wrangler/
+.next/
+.env*
+.dev.vars*
+*.pem
+*.p8
+review-server/public/

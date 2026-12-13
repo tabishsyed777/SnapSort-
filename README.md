@@ -1,5 +1,25 @@
 # SnapSort
 
+## Website and Mac preview
+
+[Open SnapSort](https://getsnapsort.pages.dev/) or [download the 1.0.0 Mac preview](https://getsnapsort.pages.dev/SnapSort.dmg). Apple notarization is unconfirmed and macOS may block installation. The Python source below predates the standalone Mac build. It does not include the newer native PDF tools or a build recipe for that disk image.
+
+The Cloudflare Pages site in `website/` includes the PDF feature overview, a $10 one-time Christmas offer through December 25, 2026 (IST), and up to 20 recent public reviews. Checkout is disabled. Dodo Payments is not integrated.
+
+To stage a Pages build locally with Node 22.13 or newer, run these commands from the repository root.
+
+```bash
+curl -fL https://getsnapsort.pages.dev/SnapSort.dmg -o SnapSort.dmg
+node scripts/build-pages.mjs SnapSort.dmg
+```
+
+The script checks the preview SHA-256 and prints a fresh output directory. Only that directory should be uploaded to Pages. Its `_worker.js` forwards allowed API requests to the production SnapSort Worker, so submitting a review through this build writes to production.
+
+### Backend source coverage
+
+`review-server/` contains the available app routes, licensing service, asset sync and public-review migration. It is a partial source snapshot. A standalone Worker build still needs the original project tooling, dependencies, Razorpay adapter and initial D1 migrations. Keep the existing Worker running. Migration 0002 is already applied on production. It defaults previous submissions to private. Keep credentials in Cloudflare secrets.
+
+
 **Your screenshots already contain their own names.** SnapSort reads the text
 inside each screenshot, renames the file from its heading, and makes every word
 searchable — on your Mac, with no account, no cloud and no telemetry.
@@ -17,7 +37,7 @@ with a snippet of the text it matched and a click to open the file.
 ## Quick start (macOS)
 
 ```bash
-git clone <repo> snapsort && cd snapsort
+git clone https://github.com/tabishsyed777/SnapSort-.git snapsort && cd snapsort
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[menubar]"          # adds the ⌘ menu-bar icon
 snapsort doctor                      # checks folder, OCR, FTS5, permissions

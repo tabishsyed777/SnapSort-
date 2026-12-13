@@ -1,0 +1,1 @@
+ALTER TABLE reviews ADD COLUMN publish_review INTEGER NOT NULL DEFAULT 0;
