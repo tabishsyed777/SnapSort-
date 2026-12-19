@@ -180,3 +180,18 @@ launchd and the menu bar). See `docs/MACOS.md` for exactly what that means.
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+## Architecture & Repository Map
+
+```mermaid
+flowchart TD
+    root["SnapSort-"]
+    root --> n0["snapsort/ (22 files): Project file"]
+    root --> n1["website/ (14 files): Project file"]
+    root --> n2["tests/ (13 files): Automated tests"]
+    root --> n3["docs/ (11 files): Documentation"]
+    root --> n4["review-server/ (8 files): Project file"]
+    root --> n5["snapsort.egg-info/ (6 files): Project file"]
+```
