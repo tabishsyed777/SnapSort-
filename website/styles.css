@@ -47,3 +47,24 @@
   html, body { scroll-behavior: auto !important }
   :where(a,button,input,select,summary) { transition: none !important }
 }
+
+
+/* Founder profile */
+#founder {box-sizing:border-box;max-width:1100px;width:94%;margin:clamp(36px,6vw,86px) auto;padding:clamp(20px,3vw,40px);background:#ffffff;color:#192531;border:1px solid #d9e0e5;border-radius:22px;display:flex;align-items:center;gap:clamp(18px,3vw,38px);text-align:left;font:normal 16px/1.5 system-ui,sans-serif;letter-spacing:normal;scroll-margin:100px 0}
+#founder img {display:block;width:clamp(116px,12vw,158px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 4px #ffffff,0 0 0 5px #d9e0e5;flex:none}
+#founder h2 {margin:7px 0 6px;color:inherit;font:700 clamp(26px,3vw,38px)/1.1 system-ui,sans-serif;letter-spacing:-.04em}
+#founder .bio-label {display:block;color:#593ec2;font:700 11px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase}
+#founder .bio-title {font-size:16px;line-height:1.5;color:inherit}
+#founder .bio-links {display:grid;min-width:0;gap:0;margin-left:auto}
+#founder .bio-links a {color:inherit;display:flex;align-items:center;justify-content:space-between;gap:18px;font:500 14px/1.4 system-ui;padding:11px 0;text-decoration:none;overflow-wrap:anywhere}
+#founder .bio-links a+a {border-top:1px solid #d9e0e5}
+#founder .bio-links b {color:#593ec2;font-size:12px}
+#founder a:hover,#founder a:focus-visible {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:930px){
+ #founder {flex-wrap:wrap;justify-content:center;text-align:center}
+ #founder .bio-links {width:100%;max-width:420px;margin:auto;text-align:right}
+}
+@media(max-width:610px){
+ #founder {flex-direction:column;width:100%;padding:24px 16px;border-radius:14px}
+ #founder .bio-links a {font-size:13px;min-height:44px;gap:10px}
+}
