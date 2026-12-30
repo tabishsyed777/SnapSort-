@@ -19,3 +19,31 @@
 #getPro:disabled{opacity:.65;cursor:default}
 @media(max-width:850px){.pdf-library{grid-template-columns:1fr;padding:20px}.pdf-tools{grid-template-columns:1fr 1fr}}
 @media(max-width:540px){.pdf-tools{grid-template-columns:1fr}.pdf-example{padding:12px}.holiday{font-size:12px}}
+
+/* Responsive presentation and keyboard navigation */
+.site-shell { background:#fcfbff }
+.site-nav { background:#fffeffed; border-bottom:1px solid #e9e6f1 }
+.hero { background:radial-gradient(ellipse at 82% 55%,#d4cafa 0%,transparent 47%),linear-gradient(130deg,#fff 22%,#eeeaff 82%,#e0eaff) }
+.hero-copy h1 { letter-spacing:-.065em;line-height:1.055 }
+.hero-lede { color:#52516b;line-height:1.5 }
+.hero-copy [data-dmg-note] { display:block; max-width:46ch; font-size:13px; line-height:1.55; color:#535369; margin:16px 0 }
+.hero .hero-actions { gap:18px;flex-wrap:wrap }
+.hero .button.primary { box-shadow:0 7px 18px -5px #5337d578;min-height:48px }
+.hero .hero-note { font-size:12px;color:#5f5a73;line-height:1.6 }
+.hero-visual .app-window { border:1px solid #ffffff;box-shadow:0 25px 64px -18px #3f318666,0 4px 16px #33295c12 }
+.pdf-tools article { border:1px solid #e2def7 }
+@media(max-width:720px){
+ .hero .hero-copy h1 {font-size:clamp(34px,9.8vw,58px)}
+ .hero .hero-actions {gap:14px}
+ .hero .hero-note {font-size:11px}
+ .hero .hero-visual {margin-top:8px}
+ .hero .hero-lede {font-size:17px}
+}
+:where(a,button,input,select,summary,textarea,[tabindex]):focus-visible {
+  outline: 3px solid #6844d8;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto !important }
+  :where(a,button,input,select,summary) { transition: none !important }
+}
