@@ -68,3 +68,15 @@
  #founder {flex-direction:column;width:100%;padding:24px 16px;border-radius:14px}
  #founder .bio-links a {font-size:13px;min-height:44px;gap:10px}
 }
+
+/* The navigation and headline sit on light backgrounds in both themes. */
+.site-nav .brand, .site-nav .brand b, .hero-copy h1 { color: #19182e; }
+.site-nav .brand b { font-weight: 750; }
+.site-nav nav, .hero-copy .eyebrow, .hero-copy .text-link { color: #494661; }
+@media (prefers-color-scheme: dark) {
+  .site-shell { background: var(--paper); }
+  .site-nav { background: #fff; }
+  .site-nav .nav-cta { color: #fff; background: #25243a; }
+  footer .brand i, .mini-brand i { background: none; color: #c1b6ff; }
+  .hero-copy h1 em { background: none; color: #5734c8; -webkit-text-fill-color: currentColor; }
+}
