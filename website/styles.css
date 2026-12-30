@@ -80,3 +80,58 @@
   footer .brand i, .mini-brand i { background: none; color: #c1b6ff; }
   .hero-copy h1 em { background: none; color: #5734c8; -webkit-text-fill-color: currentColor; }
 }
+
+/* Product introduction and founder contact */
+.hero {background:radial-gradient(ellipse at 91% 20%,#d4e9ff 0%,transparent 46%),radial-gradient(ellipse at 67% 90%,#d9d1ff,transparent 56%),linear-gradient(105deg,#fff,#f6f2ff);isolation:isolate}
+.hero-visual:before {content:"";position:absolute;inset:-6%;background:repeating-radial-gradient(ellipse closest-side at 55% 50%,transparent 0 18px,#7754da24 19px,transparent 20px);mask-image:radial-gradient(ellipse,#000 45%,transparent 74%);pointer-events:none}
+.hero .hero-copy .hero-lede {font-size:clamp(17px,1.4vw,21px);letter-spacing:-.02em}
+.hero .hero-actions .primary {font-size:14px;min-height:50px;border-radius:14px;background:linear-gradient(120deg,#4835d7,#7140df)}
+.hero .hero-note {margin-top:18px}
+.hero .hero-visual .app-window {box-shadow:0 28px 63px -15px #342e6970,0 0 0 6px #ffffff52}
+.site-nav nav,.nav-cta,.hero .text-link {font-size:14px}
+.steps p,.feature-card p,.faq-list p,.plan li,.section-intro p,.pdf-tools p {font-size:15px;line-height:1.65;color:#54546c}
+.feature-card h3,.steps h3 {font-size:19px}
+.compare-row {font-size:13px;line-height:1.55}
+@media(max-width:700px){.site-nav .nav-cta{font-size:11px}.hero .hero-actions{gap:12px}.hero .hero-actions .primary{font-size:13px}.hero .hero-visual{margin-top:20px}.compare-row{font-size:12px;gap:8px}.hero-copy [data-dmg-note]{font-size:13px}}
+@media(prefers-color-scheme:dark){
+ .site-nav nav {color:#363547}
+ .site-shell .section-intro h2 em,.comparison h2 em,.final-cta h2 em {background:none;color:#bfb3ff;-webkit-text-fill-color:currentColor}
+ .steps p,.feature-card p,.faq-list p,.plan li,.section-intro p,.pdf-tools p,.plan-price+p,.final-cta small,.compare-row {color:#d0cee4}
+ .feature-card.feature-search,.pdf-tools article,.pdf-example {background:#272639;color:#f5f4ff;border-color:#43425e}
+ .site-shell .privacy-band .text-link {color:white}
+ .hero .hero-visual .app-window {border-color:#343146}
+ .hero .float-card {background:#28273b;border-color:#48465e}
+ .hero .float-card small,.hero .float-card small strong {color:#d7d0ff}
+}
+#founder {
+ --contact-accent: #5f43c9;
+ border-radius:20px;
+ background:linear-gradient(110deg, color-mix(in srgb,var(--contact-accent) 7%,transparent),transparent 58%),#fff;
+ box-shadow:0 18px 55px -36px #14274247;
+}
+#founder .bio-label {color:var(--contact-accent);letter-spacing:.17em}
+#founder .bio-links {min-width:min(100%,300px)}
+#founder .bio-links a {gap:18px;line-height:1.55}
+#founder .bio-links a:hover {color:var(--contact-accent)}
+#founder .project-mail {display:inline-flex;align-items:center;gap:10px;min-height:42px;margin-top:14px;padding:8px 17px;border-radius:50px;font:600 14px/1.45 system-ui;letter-spacing:0;text-decoration:none;background:var(--contact-accent);color:#fff}
+#founder .project-mail:hover {filter:brightness(1.1);text-decoration:underline;text-underline-offset:3px}
+#founder .project-mail:focus-visible {outline:3px solid var(--contact-accent);outline-offset:4px}
+@media(max-width:610px){#founder .bio-links a{gap:8px}}
+.compare-table .compare-row>span,.compare-table .compare-row p {font-size:14px}
+.compare-table .compare-row p {color:#55536a}
+.compare-table .compare-row p:last-child {color:#483598}
+.plan .button {font-size:14px;min-height:45px}
+.plan .button.secondary {background:#ebe7ff;color:#38258b}
+.plan .button.secondary:hover {background:#ded8ff}
+.undo-demo b,.undo-demo button,.undo-demo span {font-size:12px}
+@media(max-width:700px) {
+ .compare-table .compare-row {grid-template-columns:1fr 1fr;gap:10px 14px;padding:17px 10px;align-items:start}
+ .compare-table .compare-row>span {grid-column:1/-1}
+ .compare-table .compare-label>span {display:none}
+ .compare-table .compare-label {align-items:center}
+ .compare-table .compare-row p {font-size:13px}
+}
+@media(prefers-color-scheme:dark) {
+ .compare-table .compare-row p,.undo-demo span {color:#c3c1d5}
+ .compare-table .compare-row p:last-child,.compare-table .ss-label,.undo-demo b {color:#c6baff}
+}
