@@ -4,6 +4,8 @@
 
 **Search screenshots by what they say.** A receipt can be found by its merchant name even if the original filename contains only a date.
 
+> **Known issue with optional RapidOCR** — On macOS the revenue screenshot test produced `Quarterly-revenue-re-port` instead of `Quarterly-revenue-report`. Check generated filenames before batch use. Reproduce with `python -m pytest tests/test_ocr_real.py` after installing the dev and rapidocr extras.
+
 ## Choose a starting point
 
 - **Evaluate the Python app** — Start with [macOS setup](docs/MACOS.md) and `snapsort doctor`. Use disposable screenshots to check search and undo before watching a personal folder.
