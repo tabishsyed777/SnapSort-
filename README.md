@@ -1,5 +1,15 @@
 # SnapSort
 
+[Browse the file guide](FILES.md)
+
+**Search screenshots by what they say.** A receipt can be found by its merchant name even if the original filename contains only a date.
+
+## Choose a starting point
+
+- **Evaluate the Python app** — Start with [macOS setup](docs/MACOS.md) and `snapsort doctor`. Use disposable screenshots to check search and undo before watching a personal folder.
+- **Review file handling** — Read the [safety notes](docs/SAFETY.md), then inspect [rename operations](snapsort/fileops.py) and [their tests](tests/test_fileops.py).
+- **Assess the Mac preview** — Read the build and backend limitations below before distributing a binary.
+
 ## Website and Mac preview
 
 [Open SnapSort](https://getsnapsort.pages.dev/) or [download the 1.0.0 Mac preview](https://getsnapsort.pages.dev/SnapSort.dmg). Apple notarization is unconfirmed and macOS may block installation. The Python source below predates the standalone Mac build. It does not include the newer native PDF tools or a build recipe for that disk image.
